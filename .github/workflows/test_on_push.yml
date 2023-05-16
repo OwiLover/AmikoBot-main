@@ -3,9 +3,9 @@ name: Run tests on any Push event
 # Они будт тестироваться перед сборкой
 on:
   push:
-    branches: [ main ]
+    branches: [ SecretBranch ]
   pull_request:
-    branches: [ main ]
+    branches: [ SecretBranch ]
 
 jobs:
   run_tests:
