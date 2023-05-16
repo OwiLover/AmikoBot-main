@@ -1,11 +1,8 @@
 from asyncio.windows_events import NULL
 from cgitb import text
 from datetime import datetime
-import logging
 from multiprocessing import context
-import os
 import logging
-import types
 from array import *
 from pydoc import describe
 from unicodedata import category
@@ -15,7 +12,6 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup, ReplyKeyboardMa
 from telegram.ext import Updater, CommandHandler, CallbackContext, MessageHandler, Filters, ConversationHandler
 import sqlite3
 import datetime
-import json
 import functions as fs
 
 con = sqlite3.connect('Amiko.db', check_same_thread=False)
