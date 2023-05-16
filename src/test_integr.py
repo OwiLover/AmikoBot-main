@@ -21,8 +21,6 @@ async def test_ping():
 
             resp: Message = await conv.get_response()
 
-            time.sleep(5)
-
             assert 'Pong' in resp.raw_text
         
 #Ввод команды /start
@@ -37,8 +35,6 @@ async def test_start():
             await conv.send_message("/start")
 
             resp: Message = await conv.get_response()
-
-            time.sleep(8)
 
             assert 'Приветик, Даня, я трейд Бот Амико! Ты можешь создавать объявления или просматривать их, для этого нажми на соответствующую панель в меню, или напиши ручками "Создать" или "Просмотреть"' in resp.raw_text
        
@@ -56,11 +52,7 @@ async def test_create():
 
             resp: Message = await conv.get_response()
 
-            time.sleep(3)
-
             assert 'Хорошо, давайте создадим Ваше объявление! Для начала напишите название товара' in resp.raw_text
-
-            time.sleep(6)
 
             await conv.send_message("Телефон")
 
@@ -68,23 +60,17 @@ async def test_create():
 
             assert 'Прекрасное название! Теперь отправьте фото Вашего товара' in resp.raw_text
 
-            time.sleep(2)
-
             await conv.send_file("phone.png")
 
             resp: Message = await conv.get_response()
 
             assert 'Предложение почти создано, придумайте описание Вашего товара' in resp.raw_text
 
-            time.sleep(1)
-
             await conv.send_message("Классный телефон, продам за дёшево!")
 
             resp: Message = await conv.get_response()
 
             assert 'А теперь выберите тэг товара' in resp.raw_text
-
-            time.sleep(2)
 
             await conv.send_message("Электроника 📱")
 
@@ -249,7 +235,7 @@ async def test_update_photo():
 
             assert 'Прекрасно, пришлите новое фото!' in resp.raw_text
 
-            await conv.send_file("phone.png")
+            await conv.send_file("phone2.png")
 
             resp: Message = await conv.get_response()
 
