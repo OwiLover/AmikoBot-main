@@ -37,7 +37,51 @@ async def test_start():
             resp: Message = await conv.get_response()
 
             assert 'Приветик, Даня, я трейд Бот Амико! Ты можешь создавать объявления или просматривать их, для этого нажми на соответствующую панель в меню, или напиши ручками "Создать" или "Просмотреть"' in resp.raw_text
-       
+
+#Удаление всех объявлений
+@mark.asyncio
+async def test_update_delete_all():
+    # Create a conversation
+    async with TelegramClient(StringSession(session), api_id, api_hash,system_version='4.16.30-vxCUSTOM', timeout= 5) as client:
+        client.connect()
+        async with client.conversation("@AmikoLoverBot", timeout=5) as conv:
+            flag = True
+            while flag!=False:
+
+                await conv.send_message("/update")
+
+                resp: Message = await conv.get_response()
+                if (resp.raw_text!='У вас нет ни одного объявления!'):
+
+                    assert 'Хорошо, давайте просмотрим все Ваши объявления! Выберите то, которое хотите отредактировать (Отправь цифру!)' in resp.raw_text
+
+                    resp: Message = await conv.get_response()
+
+                    await conv.send_message("1")
+
+                    resp: Message = await conv.get_response()
+
+                    assert 'Такой Заказ Есть!' in resp.raw_text
+
+                    resp: Message = await conv.get_response()
+
+                    resp: Message = await conv.get_response()
+
+                    assert 'Выберите, что хотите поменять в заявке (Или удалить её)' in resp.raw_text
+
+                    await conv.send_message("Удалить Объявление")
+
+                    resp: Message = await conv.get_response()
+            
+                    assert 'Вы уверены, что хотите удалить это объявление?' in resp.raw_text
+
+                    await conv.send_message("Да")
+
+                    resp: Message = await conv.get_response()
+
+                    assert 'Объявление удалено' in resp.raw_text
+                else: flag = False
+            assert 'У вас нет ни одного объявления!' in resp.raw_text
 
 #Создание объявления
 @mark.asyncio
